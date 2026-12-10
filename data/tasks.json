@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-10T04:47:26.750Z",
-  "run_id": 48474446671,
-  "count": 171,
+  "updated_at": "2026-12-10T21:33:19.853Z",
+  "run_id": 48652443424,
+  "count": 175,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -807,6 +807,28 @@
       "deskripsi": ""
     },
     {
+      "id": "Metodologi_Riset_Teknologi_Informasi_22D_file_883560",
+      "matkul": "Metodologi Riset Teknologi Informasi (22D)",
+      "judul": "Modul-12-Analisa Kuantitatif dalam Penelitian-Slide",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-12: Analisa Kuantitatif Dalam Penelitian (10-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Metodologi_Riset_Teknologi_Informasi_22D_file_883559",
+      "matkul": "Metodologi Riset Teknologi Informasi (22D)",
+      "judul": "Kuis TTE-12-MP-kelas-22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-12: Analisa Kuantitatif Dalam Penelitian (10-12-2026)",
+      "deskripsi": ""
+    },
+    {
       "id": "Metodologi_Riset_Teknologi_Informasi_22D_section_587679",
       "matkul": "Metodologi Riset Teknologi Informasi (22D)",
       "judul": "TTE-01: Pengantar Kuliah (17-9-2026)",
@@ -925,6 +947,17 @@
       "due": "",
       "type": "section",
       "section": "TTE-11: Penelitian Bidang Komputer (3-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Metodologi_Riset_Teknologi_Informasi_22D_section_587690",
+      "matkul": "Metodologi Riset Teknologi Informasi (22D)",
+      "judul": "TTE-12: Analisa Kuantitatif Dalam Penelitian (10-12-2026)",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "TTE-12: Analisa Kuantitatif Dalam Penelitian (10-12-2026)",
       "deskripsi": ""
     },
     {
@@ -1431,6 +1464,17 @@
       "due": "",
       "type": "section",
       "section": "Minggu 11 : Jumat 4 Des 2026 : 20.00 WIB : Online",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589270",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
       "deskripsi": ""
     },
     {

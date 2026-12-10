@@ -1,7 +1,7 @@
 {
   "name": "campus-task-sentinel",
   "version": "1.0.0",
-  "description": "Automated campus assignment monitor — portal login, e-learning scrape, Telegram alerts",
+  "description": "Automated campus assignment monitor — portal login, e-learning scrape, Google Sheets sync",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
@@ -13,7 +13,6 @@
     "node": ">=18"
   },
   "keywords": [
-    "telegram",
     "playwright",
     "e-learning",
     "automation",

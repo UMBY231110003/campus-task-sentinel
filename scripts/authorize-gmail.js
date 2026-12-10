@@ -109,7 +109,7 @@ async function main() {
   fs.mkdirSync(path.dirname(resolved), { recursive: true });
   fs.writeFileSync(resolved, JSON.stringify(tokens, null, 2));
   console.log(`Token disimpan ke ${resolved}`);
-  console.log('Selesai. Lanjut isi TELEGRAM_CHAT_ID lalu npm start.');
+  console.log('Selesai. Lanjut jalankan npm start.');
 }
 
 main().catch((err) => {

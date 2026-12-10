@@ -1,6 +1,6 @@
 # Campus Task Sentinel
 
-Automated Node.js monitor for campus assignments — runs **without human interaction**: portal login (Playwright + Gmail magic link), e-learning scrape, local assignment parsing, Google Sheets deduplication, and Telegram alerts.
+Automated Node.js monitor for campus assignments — runs **without human interaction**: portal login (Playwright + Gmail magic link), e-learning scrape, local assignment parsing, and Google Sheets sync.
 
 ## Alur Kerja
 
@@ -9,7 +9,7 @@ Automated Node.js monitor for campus assignments — runs **without human intera
 3. Buka halaman E-Learning → ambil daftar course, kalender, dan aktivitas
 4. Parse lokal untuk mengekstrak tugas/kuis
 5. Bandingkan `id` dengan Google Sheets → hanya tugas baru
-6. Kirim ke Telegram → simpan `id` ke Sheets
+6. Simpan `id` baru ke Google Sheets dan snapshot ke `data/tasks.json`
 
 ## Struktur Proyek
 
@@ -25,7 +25,6 @@ campus-task-sentinel/
 │   ├── gmail.js             # Ambil magic link dari Gmail
 │   ├── analyzer.js          # Parse tugas dari hasil scrape
 │   ├── sheets.js            # Memori deduplikasi
-│   ├── telegram.js          # Notifikasi Telegram
 │   └── googleAuth.js        # Auth Google
 ├── credentials/             # Jangan di-commit!
 │   ├── google-credentials.json
@@ -45,14 +44,9 @@ npm install
 npm run setup:browser
 ```
 
-Isi `.env` sesuai portal/Telegram Anda. Sesuaikan selector CSS (`PORTAL_SELECTOR_*`, `ELEARNING_*`) dengan HTML portal kampus (Inspect Element).
+Isi `.env` sesuai portal Anda. Sesuaikan selector CSS (`PORTAL_SELECTOR_*`, `ELEARNING_*`) dengan HTML portal kampus (Inspect Element).
 
-### 2. Telegram Bot
-
-1. Chat [@BotFather](https://t.me/BotFather) → `/newbot` → salin token ke `TELEGRAM_BOT_TOKEN`
-2. Chat bot Anda sekali, lalu buka `https://api.telegram.org/bot<TOKEN>/getUpdates` untuk mendapat `TELEGRAM_CHAT_ID` (atau gunakan ID grup)
-
-### 3. Google Cloud — Gmail API + Sheets API
+### 2. Google Cloud — Gmail API + Sheets API
 
 #### 4a. Buat project & aktifkan API
 
@@ -160,8 +154,6 @@ Jangan commit `.env` / `credentials/*.json` (sudah di `.gitignore`).
 | `GMAIL_TOKEN_JSON` | seluruh isi `credentials/gmail-token.json` |
 | `GOOGLE_SHEET_ID` | ID spreadsheet |
 | `GOOGLE_SHEET_TAB` | `Sheet1` |
-| `TELEGRAM_BOT_TOKEN` | token bot |
-| `TELEGRAM_CHAT_ID` | chat id |
 
 **3. Jalankan uji** — tab **Actions → Campus Task Sentinel → Run workflow**
 
@@ -180,22 +172,6 @@ Jangan commit `.env` / `credentials/*.json` (sudah di `.gitignore`).
 - Render / Railway free — sering sleep, kurang cocok untuk cron andal
 
 Untuk bot ini, **GitHub Actions sudah cukup**.
-
-## Format pesan Telegram
-
-Satu pesan = satu mata kuliah:
-
-```
-📚 Teknik Klasifikasi dan Pengenalan Pola (22D)
-
-📂 Minggu 01 : Jumat, 18 Sept 2026 : 20.00 WIB : Video Conference
-🔗 Link Vicon Minggu 1
-  Perkuliahan TKPP yang perdana akan diselenggarakan...
-📄 Kontrak Belajar
-Pengumuman Kuliah Perdana
-```
-
-Jika ada 3 matkul yang update, bot mengirim 3 pesan terpisah.
 
 ## Troubleshooting
 

@@ -1,6 +1,6 @@
 /**
  * Campus Task Sentinel
- * Flow: Portal login (+ Gmail magic link) → E-learning scrape → Parse tugas → Sheets dedupe → Telegram
+ * Flow: Portal login (+ Gmail magic link) → E-learning scrape → Parse tugas → Snapshot & Sheets sync
  */
 require('dotenv').config();
 
@@ -11,7 +11,6 @@ const {
   filterNewTasks,
   appendTaskIds,
 } = require('./src/sheets');
-const { sendTelegramUpdates } = require('./src/telegram');
 
 function requireEnv(keys) {
   const missing = keys.filter((k) => !process.env[k]);
@@ -28,8 +27,6 @@ async function main() {
     'PORTAL_URL',
     'PORTAL_USERNAME',
     'PORTAL_PASSWORD',
-    'TELEGRAM_BOT_TOKEN',
-    'TELEGRAM_CHAT_ID',
     'GOOGLE_SHEET_ID',
     'GOOGLE_CREDENTIALS_PATH',
   ]);
@@ -95,16 +92,13 @@ async function main() {
     const newTasks = filterNewTasks(tasks, knownIds);
 
     if (!newTasks.length) {
-      console.log('[main] No new assignments. Skipping Telegram.');
+      console.log('[main] No new assignments.');
       return;
     }
 
     console.log(`[main] ${newTasks.length} new assignment(s) found.`);
 
-    // Simpan ID dulu agar run berikutnya tidak spam jika Telegram/network gagal di tengah.
-    // Lebih baik miss 1 notifikasi daripada pesan berulang.
     await appendTaskIds(env, newTasks);
-    await sendTelegramUpdates(env, newTasks);
 
     console.log('[main] Completed successfully.');
   } catch (err) {

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T13:54:26.170Z",
-  "run_id": 48317055538,
+  "updated_at": "2026-12-10T04:47:26.750Z",
+  "run_id": 48474446671,
   "count": 171,
   "tasks": [
     {
@@ -958,7 +958,7 @@
       "due": "",
       "type": "link",
       "section": "Minggu 01 : Jumat, 18 Sept 2026 : 20.00 WIB : Video Conference",
-      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/oim-wqoe-ijb Otherwise, to join by phone, dial +1 901-726-3493 and enter this PIN: 423 453 997#"
+      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/oim-wqoe-ijbOtherwise, to join by phone, dial +1 901-726-3493 and enter this PIN: 423 453 997#"
     },
     {
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_file_857888",
@@ -1288,7 +1288,7 @@
       "due": "",
       "type": "link",
       "section": "Minggu 10 : Jumat 27 Nov 2026 : 20.30 WIB : Video Conference",
-      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/ity-efci-xze Otherwise, to join by phone, dial +1 478-419-0100 and enter this PIN: 541 842 544#"
+      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/ity-efci-xzeOtherwise, to join by phone, dial +1 478-419-0100 and enter this PIN: 541 842 544#"
     },
     {
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_file_881347",
@@ -1464,7 +1464,7 @@
       "due": "",
       "type": "link",
       "section": "Minggu 1 : Selasa 15 Sept 2026 : 17.00 WIB : Video Conference",
-      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/zwp-skex-obw Otherwise, to join by phone, dial +1 530-453-9039 and enter this PIN: 829 855 284#"
+      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/zwp-skex-obwOtherwise, to join by phone, dial +1 530-453-9039 and enter this PIN: 829 855 284#"
     },
     {
       "id": "Teknik_Pengolahan_Citra_22D_file_857159",
@@ -1530,7 +1530,7 @@
       "due": "",
       "type": "link",
       "section": "Minggu 2 : Selasa 22 Sept 2026 : 17.00 WIB : Video Conference",
-      "deskripsi": "o join the video meeting, click this link: https://meet.google.com/uxv-cpgq-djj Otherwise, to join by phone, dial +1 970-426-5127 and enter this PIN: 390 634 621#"
+      "deskripsi": "o join the video meeting, click this link: https://meet.google.com/uxv-cpgq-djjOtherwise, to join by phone, dial +1 970-426-5127 and enter this PIN: 390 634 621#"
     },
     {
       "id": "Teknik_Pengolahan_Citra_22D_file_862591",
@@ -1563,7 +1563,7 @@
       "due": "",
       "type": "link",
       "section": "Minggu 3 : Selasa 29 Sept 2026 : 17.00 WIB : Video Conference",
-      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/xdq-fowk-dgu Otherwise, to join by phone, dial +1 585-535-3332 and enter this PIN: 583 235 114#"
+      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/xdq-fowk-dguOtherwise, to join by phone, dial +1 585-535-3332 and enter this PIN: 583 235 114#"
     },
     {
       "id": "Teknik_Pengolahan_Citra_22D_file_865658",
@@ -1596,7 +1596,7 @@
       "due": "",
       "type": "link",
       "section": "Minggu 4 : Selasa 5 Okt 2026 : 17.00 WIB : Video Conference",
-      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/wrd-qsue-kcq Otherwise, to join by phone, dial +1 909-906-0455 and enter this PIN: 141 750 270#"
+      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/wrd-qsue-kcqOtherwise, to join by phone, dial +1 909-906-0455 and enter this PIN: 141 750 270#"
     },
     {
       "id": "Teknik_Pengolahan_Citra_22D_file_867677",
@@ -1651,7 +1651,7 @@
       "due": "",
       "type": "link",
       "section": "Minggu 7 : Selasa 26 Okt 2026 : 17.00 WIB : Video Conference",
-      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/eix-nxhi-hdh Otherwise, to join by phone, dial +1 515-518-4427 and enter this PIN: 220 081 764#"
+      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/eix-nxhi-hdhOtherwise, to join by phone, dial +1 515-518-4427 and enter this PIN: 220 081 764#"
     },
     {
       "id": "Teknik_Pengolahan_Citra_22D_file_875820",
@@ -1734,9 +1734,9 @@
       "id": "Teknik_Pengolahan_Citra_22D_kuis_883098",
       "matkul": "Teknik Pengolahan Citra (22D)",
       "judul": "ASN7 TPC 22D",
-      "deadline": "",
-      "opened": "",
-      "due": "",
+      "deadline": "Wednesday, 16 December 2026, 5:00 PM",
+      "opened": "Wednesday, 9 December 2026, 5:00 PM",
+      "due": "Wednesday, 16 December 2026, 5:00 PM",
       "type": "kuis",
       "section": "Minggu 12 : S Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
       "deskripsi": "1. ASN7, mulai Rabu 9 Des 2026. Waktu untuk mengerjakan kurleb 1 minggu, dan wajib mengerjakan 2x (2x trial). Wajib dikerjakan oleh semua peserta kuliah, tidak ada perbaikan lagi setelah ini untuk ASN7."

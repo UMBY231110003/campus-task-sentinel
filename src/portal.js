@@ -7,6 +7,9 @@ const path = require('path');
 const { chromium } = require('playwright');
 const { fetchLoginChallenge } = require('./gmail');
 
+const DEFAULT_USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
 const OTP_INPUT_CANDIDATES = [
   'input[name="otp"]',
   'input[name="code"]',
@@ -118,6 +121,7 @@ async function tryReuseSession(env) {
     const context = await browser.newContext({
       locale: 'id-ID',
       viewport: { width: 1400, height: 900 },
+      userAgent: env.PLAYWRIGHT_USER_AGENT || DEFAULT_USER_AGENT,
       storageState: file,
     });
     const page = await context.newPage();
@@ -133,7 +137,7 @@ async function tryReuseSession(env) {
     })();
 
     await page.goto(homeUrl, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(300);
 
     if (await isLoggedIn(page, env)) {
       console.log(`[portal] Sesi masih valid → ${page.url()}`);
@@ -211,6 +215,7 @@ async function performFullLogin(env) {
     const context = await browser.newContext({
       locale: 'id-ID',
       viewport: { width: 1400, height: 900 },
+      userAgent: env.PLAYWRIGHT_USER_AGENT || DEFAULT_USER_AGENT,
     });
     const page = await context.newPage();
     page.setDefaultTimeout(timeout);
@@ -390,8 +395,11 @@ async function gotoElearning(context, page, env) {
 /**
  * Scraping Moodle UMBY: Course Overview + Timeline (+ opsional tiap course).
  */
-async function scrapeElearning(page, env, context) {
+async function scrapeElearning(page, env, context, options = {}) {
   const timeout = Number(env.PLAYWRIGHT_TIMEOUT || 60000);
+  const includeCourses = options.includeCourses !== false;
+  const includeAssignDetails = options.includeAssignDetails !== false;
+  const courseQuery = String(options.courseQuery || '').trim().toLowerCase();
   const workPage = await gotoElearning(context || page.context(), page, env);
 
   // Tunggu konten Moodle
@@ -399,9 +407,9 @@ async function scrapeElearning(page, env, context) {
     workPage.waitForSelector('#block-region-content, .block_timeline, .course-info-container, #page-header, .dashboard-card', {
       timeout,
     }).catch(() => null),
-    workPage.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => null),
+    workPage.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => null),
   ]);
-  await workPage.waitForTimeout(2500);
+  await workPage.waitForTimeout(800);
 
   console.log(`[scrape] Halaman kerja: ${workPage.url()} | title: ${await workPage.title()}`);
 
@@ -425,7 +433,7 @@ async function scrapeElearning(page, env, context) {
         await filter.selectOption({ label: prefer.trim() }).catch(async () => {
           await filter.selectOption({ index: options.length - 1 }).catch(() => {});
         });
-        await workPage.waitForTimeout(1500);
+        await workPage.waitForTimeout(600);
       }
     }
   } catch {
@@ -507,189 +515,172 @@ async function scrapeElearning(page, env, context) {
     }
   }
 
-  // Kalender upcoming (sering berisi deadline tugas)
-  try {
-    const calUrl = new URL('/calendar/view.php?view=upcoming', workPage.url()).href;
-    console.log(`[scrape] Membuka kalender: ${calUrl}`);
-    await workPage.goto(calUrl, { waitUntil: 'domcontentloaded', timeout });
-    await workPage.waitForTimeout(1200);
-    const calText = await workPage.evaluate(() => {
-      const main = document.querySelector('#region-main, .maincalendar, body');
-      return (main?.innerText || '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 20000);
-    });
-    combinedText += `\n\n=== CALENDAR UPCOMING ===\n${calText}`;
-  } catch (err) {
-    console.warn(`[scrape] Kalender gagal: ${err.message}`);
+  let calendarText = '';
+  const maxCourses = Number(options.maxCourses || env.ELEARNING_MAX_COURSES || 12);
+  let courses = dashboard.courses.slice(0, maxCourses);
+  if (courseQuery) {
+    courses = dashboard.courses.filter((c) =>
+      String(c.title || '').toLowerCase().includes(courseQuery)
+    );
+  }
+  if (!includeCourses) {
+    courses = [];
   }
 
-  // Kunjungi tiap course untuk ambil aktivitas (tugas/assignment)
-  const maxCourses = Number(env.ELEARNING_MAX_COURSES || 12);
-  const courses = dashboard.courses.slice(0, maxCourses);
-  console.log(`[scrape] ${courses.length} course ditemukan, mengambil detail aktivitas...`);
+  const maxSections = Number(env.ELEARNING_MAX_SECTIONS || 30);
+  const maxAssigns = Number(env.ELEARNING_MAX_ASSIGNS || 15);
+  const maxQuizzes = Number(env.ELEARNING_MAX_QUIZZES || 15);
+  const includeQuizDetails = options.includeQuizDetails ?? includeAssignDetails;
+  const includeForums = options.includeForums ?? includeCourses;
+  const assignTimeout = Math.min(Number(env.ELEARNING_ASSIGN_TIMEOUT || 20000), timeout);
+  const calUrl = new URL('/calendar/view.php?view=upcoming', workPage.url()).href;
 
-  for (const course of courses) {
-    try {
-      console.log(`[scrape] → ${course.title}`);
-      await workPage.goto(course.href, { waitUntil: 'domcontentloaded', timeout });
-      await workPage.waitForTimeout(800);
+  console.log(
+    `[scrape] Fetch paralel kalender + ${courses.length} course (concurrency=6)...`
+  );
 
-      // Buka section yang collapsed agar aktivitas di dalamnya ikut ke DOM
-      try {
-        await workPage.evaluate(() => {
-          const expandAll = document.querySelector(
-            'a[data-toggle="collapse"][href="#collapsesections"], [data-action="togglecoursecontentsection"][aria-expanded="false"], .collapse_all, #collapsesections'
-          );
-          if (expandAll) expandAll.click();
-          document
-            .querySelectorAll(
-              'a[data-for="sectiontoggler"][aria-expanded="false"], .icons-collapse-expand[aria-expanded="false"]'
-            )
-            .forEach((a) => {
-              try {
-                a.click();
-              } catch {
-                /* ignore */
-              }
-            });
-        });
-        await workPage.waitForTimeout(600);
-      } catch {
-        /* optional */
+  const fetched = await workPage.evaluate(
+    async ({
+      calUrl,
+      courses,
+      maxSections,
+      includeAssignDetails,
+      includeQuizDetails,
+      includeForums,
+      maxAssigns,
+      maxQuizzes,
+      assignTimeout,
+    }) => {
+      async function fetchDoc(url, timeoutMs = 20000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const resp = await fetch(url, { credentials: 'same-origin', signal: ctrl.signal });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const html = await resp.text();
+          return new DOMParser().parseFromString(html, 'text/html');
+        } finally {
+          clearTimeout(timer);
+        }
       }
 
-      const courseData = await workPage.evaluate(() => {
-        const main =
-          document.querySelector('#region-main, #page-content, .course-content') ||
-          document.body;
+      async function mapLimit(items, limit, fn) {
+        const out = new Array(items.length);
+        let idx = 0;
+        const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+          while (idx < items.length) {
+            const cur = idx++;
+            try {
+              out[cur] = await fn(items[cur], cur);
+            } catch (err) {
+              out[cur] = { __error: err?.message || String(err) };
+            }
+          }
+        });
+        await Promise.all(workers);
+        return out;
+      }
 
-        function activityType(el) {
-          const cls = el.className || '';
-          const href = el.querySelector('a.aalink, a[href*="/mod/"]')?.href || '';
-          if (/modtype_assign|\/mod\/assign\//i.test(`${cls} ${href}`)) return 'tugas';
-          if (/modtype_quiz|\/mod\/quiz\//i.test(`${cls} ${href}`)) return 'kuis';
-          if (/modtype_forum|\/mod\/forum\//i.test(`${cls} ${href}`)) return 'forum';
-          if (/modtype_resource|\/mod\/resource\//i.test(`${cls} ${href}`)) return 'file';
-          if (/modtype_url|\/mod\/url\//i.test(`${cls} ${href}`)) return 'link';
-          if (/modtype_page|\/mod\/page\//i.test(`${cls} ${href}`)) return 'halaman';
-          if (/modtype_label/i.test(cls)) return 'label';
-          return 'aktivitas';
+      function activityType(el) {
+        const cls = el.className || '';
+        const href = el.querySelector('a.aalink, a[href*="/mod/"]')?.getAttribute('href') || '';
+        if (/modtype_assign|\/mod\/assign\//i.test(`${cls} ${href}`)) return 'tugas';
+        if (/modtype_quiz|\/mod\/quiz\//i.test(`${cls} ${href}`)) return 'kuis';
+        if (/modtype_forum|\/mod\/forum\//i.test(`${cls} ${href}`)) return 'forum';
+        if (/modtype_resource|\/mod\/resource\//i.test(`${cls} ${href}`)) return 'file';
+        if (/modtype_url|\/mod\/url\//i.test(`${cls} ${href}`)) return 'link';
+        if (/modtype_page|\/mod\/page\//i.test(`${cls} ${href}`)) return 'halaman';
+        if (/modtype_label/i.test(cls)) return 'label';
+        return 'aktivitas';
+      }
+
+      function absUrl(raw, base) {
+        if (!raw) return '';
+        try {
+          return new URL(raw, base).href;
+        } catch {
+          return raw;
         }
+      }
 
-        function readSectionName(el) {
-          const sectionEl = el.closest('li.section, li.course-section');
-          if (!sectionEl) return '';
-          return (
-            sectionEl.getAttribute('data-sectionname') ||
-            sectionEl.querySelector('h3.sectionname a, h3.sectionname, .sectionname')
-              ?.textContent ||
-            ''
-          )
-            .replace(/\s+/g, ' ')
-            .trim();
-        }
-
-        function readDescription(el) {
-          const node = el.querySelector(
-            '.activity-altcontent, .activity-description, .activity-description-content, [data-region="activity-description"]'
-          );
-          if (!node) return '';
-          return (node.innerText || '')
-            .replace(/\s+/g, ' ')
-            .trim()
-            .slice(0, 600);
-        }
-
+      function extractActivities(doc, baseUrl, fallbackSection) {
         const items = [];
         const seen = new Set();
-
-        document.querySelectorAll('li.activity[data-id], li.activity').forEach((el) => {
+        doc.querySelectorAll('li.activity[data-id], li.activity').forEach((el) => {
           const card = el.querySelector('[data-region="activity-card"], .activity-item') || el;
-          const desc = readDescription(el);
+          const descNode = el.querySelector(
+            '.activity-altcontent, .activity-description, .activity-description-content, [data-region="activity-description"]'
+          );
+          const desc = (descNode?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 600);
           const name =
             card.getAttribute('data-activityname') ||
             el.querySelector('.instancename, .activityname a, a.aalink')?.textContent ||
             '';
           let title = name.replace(/\s+/g, ' ').replace(/\s*File\s*$/i, '').trim();
-          // Label sering tidak punya judul link — pakai cuplikan deskripsi
           if (!title && desc) title = desc.slice(0, 80) + (desc.length > 80 ? '…' : '');
-          if (!title || title.length < 2) return;
+          if (!title || title.length < 2 || /^new section$/i.test(title)) return;
 
-          const href = el.querySelector('a.aalink, a[href*="/mod/"]')?.href || '';
+          const rawHref = el.querySelector('a.aalink, a[href*="/mod/"]')?.getAttribute('href') || '';
+          const href = absUrl(rawHref, baseUrl);
           const id =
             el.getAttribute('data-id') ||
             (href.match(/[?&](?:id|cmid)=(\d+)/i) || [])[1] ||
             '';
-          const type = activityType(el);
-          const section = readSectionName(el);
+
+          const sectionEl = el.closest('li.section, li.course-section');
+          const section =
+            (
+              sectionEl?.getAttribute('data-sectionname') ||
+              sectionEl?.querySelector('h3.sectionname a, h3.sectionname, .sectionname')?.textContent ||
+              fallbackSection ||
+              ''
+            )
+              .replace(/\s+/g, ' ')
+              .trim();
 
           const key = id || href || title;
           if (seen.has(key)) return;
           seen.add(key);
-          if (/^new section$/i.test(title)) return;
 
-          items.push({ id, type, title, href, section, desc });
+          items.push({ id, type: activityType(el), title, href, section, desc });
         });
+        return items;
+      }
 
+      function extractSections(doc, baseUrl) {
         const sections = [];
         const secSeen = new Set();
 
-        function pushSection(name, href, id) {
-          const cleanName = String(name || '')
-            .replace(/\s+/g, ' ')
-            .trim();
-          if (
-            !cleanName ||
-            /^new section$|^jump to|^main course|^general$/i.test(cleanName)
-          ) {
-            return;
-          }
-          let cleanHref = href || '';
-          try {
-            if (cleanHref) cleanHref = new URL(cleanHref, location.origin).href;
-          } catch {
-            /* ignore */
-          }
+        function pushSection(name, rawHref, id) {
+          const cleanName = String(name || '').replace(/\s+/g, ' ').trim();
+          if (!cleanName || /^new section$|^jump to|^main course|^general$/i.test(cleanName)) return;
+          const cleanHref = absUrl(rawHref, baseUrl);
           const secId =
-            String(id || '').trim() ||
-            (cleanHref.match(/[?&]id=(\d+)/i) || [])[1] ||
-            '';
+            String(id || '').trim() || (cleanHref.match(/[?&]id=(\d+)/i) || [])[1] || '';
           const key = secId || cleanHref || cleanName.toLowerCase();
           if (secSeen.has(key)) return;
           secSeen.add(key);
-          sections.push({
-            id: secId,
-            name: cleanName,
-            href: cleanHref,
-          });
+          sections.push({ id: secId, name: cleanName, href: cleanHref });
         }
 
-        // Struktur Moodle modern: .section-item / course-section-header
-        document
-          .querySelectorAll(
-            '.section-item, li.section, li.course-section, [data-for="section_title"]'
-          )
+        doc
+          .querySelectorAll('.section-item, li.section, li.course-section, [data-for="section_title"]')
           .forEach((el) => {
             const header =
               el.matches?.('[data-for="section_title"]') && el.tagName !== 'H3'
                 ? el
-                : el.querySelector?.(
-                    '.course-section-header[data-for="section_title"], [data-for="section_title"]'
-                  ) || el;
+                : el.querySelector?.('.course-section-header[data-for="section_title"], [data-for="section_title"]') ||
+                  el;
             const name =
               header.getAttribute?.('data-sectionname') ||
               el.getAttribute?.('data-sectionname') ||
-              el.querySelector?.(
-                'h3.sectionname a, h3.sectionname, .sectionname a, .sectionname'
-              )?.textContent ||
-              header.querySelector?.(
-                'h3.sectionname a, a[href*="/course/section.php"]'
-              )?.textContent ||
+              el.querySelector?.('h3.sectionname a, h3.sectionname, .sectionname a, .sectionname')?.textContent ||
+              header.querySelector?.('h3.sectionname a, a[href*="/course/section.php"]')?.textContent ||
               header.getAttribute?.('aria-label') ||
               '';
             const href =
-              el.querySelector?.('h3.sectionname a, a[href*="/course/section.php"]')
-                ?.href ||
-              header.querySelector?.('a[href*="/course/section.php"]')?.href ||
+              el.querySelector?.('h3.sectionname a, a[href*="/course/section.php"]')?.getAttribute('href') ||
+              header.querySelector?.('a[href*="/course/section.php"]')?.getAttribute('href') ||
               '';
             const id =
               header.getAttribute?.('data-id') ||
@@ -699,222 +690,312 @@ async function scrapeElearning(page, env, context) {
             pushSection(name, href, id);
           });
 
-        // Fallback: link / option section.php
-        document
+        doc
           .querySelectorAll(
             'h3.sectionname a[href*="/course/section.php"], a[href*="/course/section.php"], option[value*="/course/section.php"]'
           )
           .forEach((el) => {
             if (el.tagName === 'OPTION') {
-              pushSection(el.textContent, el.value, '');
+              pushSection(el.textContent, el.getAttribute('value'), '');
             } else {
-              pushSection(el.textContent, el.href, '');
+              pushSection(el.textContent, el.getAttribute('href'), '');
             }
           });
 
-        const uniqueSections = sections.slice(0, 60);
+        return sections.slice(0, 60);
+      }
 
+      // 1. Kalender + Courses secara paralel
+      const [calRes, courseResults] = await Promise.all([
+        fetchDoc(calUrl)
+          .then((doc) => {
+            const main = doc.querySelector('#region-main, .maincalendar, body');
+            return (main?.textContent || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 20000);
+          })
+          .catch((err) => `__ERR:${err.message}`),
+        mapLimit(courses, 6, async (course) => {
+          const doc = await fetchDoc(course.href);
+          const main = doc.querySelector('#region-main, #page-content, .course-content') || doc.body;
+          return {
+            title: course.title,
+            url: course.href,
+            text: (main?.textContent || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 6000),
+            items: extractActivities(doc, course.href, ''),
+            sections: extractSections(doc, course.href),
+          };
+        }),
+      ]);
+
+      // 2. Semua section.php di seluruh course secara paralel
+      const sectionTasks = [];
+      for (const c of courseResults) {
+        if (!c || c.__error) continue;
+        const secLinks = (c.sections || [])
+          .filter((s) => s.href && /section\.php/i.test(s.href))
+          .slice(0, maxSections);
+        for (const sec of secLinks) {
+          sectionTasks.push({ courseTitle: c.title, sec });
+        }
+      }
+
+      const sectionResults = await mapLimit(sectionTasks, 6, async ({ courseTitle, sec }) => {
+        const doc = await fetchDoc(sec.href);
+        const sectionName =
+          doc.querySelector('li.course-section[data-sectionname]')?.getAttribute('data-sectionname') ||
+          doc.querySelector('h3.sectionname a, h3.sectionname')?.textContent ||
+          sec.name;
         return {
-          title: document.title,
-          url: location.href,
-          text: (main.innerText || '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 12000),
-          items,
-          sections: uniqueSections,
+          courseTitle,
+          sectionName: (sectionName || sec.name || '').replace(/\s+/g, ' ').trim(),
+          items: extractActivities(doc, sec.href, sec.name),
         };
       });
 
-      combinedText += `\n\n=== COURSE: ${course.title} ===\nURL: ${courseData.url}\n`;
-      if (courseData.items.length) {
-        combinedText += `Items:\n`;
-        for (const it of courseData.items) {
-          noteAssignHref(it.href);
-          combinedText += `- ITEM_JSON:${JSON.stringify(it)}\n`;
-        }
-      }
-      if (courseData.sections.length) {
-        combinedText += `Sections:\n`;
-        for (const s of courseData.sections.slice(0, 50)) {
-          // Item khusus: section bernama (bukan "new section") ikut notifikasi
-          // meski belum ada aktivitas di dalamnya.
-          combinedText += `- ITEM_JSON:${JSON.stringify({
-            id: s.id || '',
-            type: 'section',
-            title: s.name,
-            href: s.href || '',
-            section: s.name,
-            desc: '',
-          })}\n`;
-          combinedText += `- SECTION|name=${s.name}|url=${s.href || ''}|id=${s.id || ''}\n`;
-        }
-      }
-      combinedText += `\n${courseData.text.slice(0, 6000)}`;
+      // 3. Kumpulkan assign, quiz, dan forum hrefs unik lalu fetch paralel
+      const assignSet = new Set();
+      const quizSet = new Set();
+      const forumMap = new Map();
 
-      const sectionLinks = courseData.sections
-        .filter((s) => s.href && /section\.php/i.test(s.href))
-        // kunjungi semua section pertemuan
-        .slice(0, Number(env.ELEARNING_MAX_SECTIONS || 30));
-
-      for (const sec of sectionLinks) {
+      function normalizeModUrl(href) {
         try {
-          console.log(`[scrape]   ↳ section: ${sec.name}`);
-          await workPage.goto(sec.href, { waitUntil: 'domcontentloaded', timeout });
-          await workPage.waitForTimeout(600);
-          const secData = await workPage.evaluate((fallbackSection) => {
-            function activityType(el) {
-              const cls = el.className || '';
-              const href = el.querySelector('a.aalink, a[href*="/mod/"]')?.href || '';
-              if (/modtype_assign|\/mod\/assign\//i.test(`${cls} ${href}`)) return 'tugas';
-              if (/modtype_quiz|\/mod\/quiz\//i.test(`${cls} ${href}`)) return 'kuis';
-              if (/modtype_forum|\/mod\/forum\//i.test(`${cls} ${href}`)) return 'forum';
-              if (/modtype_resource|\/mod\/resource\//i.test(`${cls} ${href}`)) return 'file';
-              if (/modtype_url|\/mod\/url\//i.test(`${cls} ${href}`)) return 'link';
-              if (/modtype_page|\/mod\/page\//i.test(`${cls} ${href}`)) return 'halaman';
-              if (/modtype_label/i.test(cls)) return 'label';
-              return 'aktivitas';
-            }
-
-            const sectionName =
-              document
-                .querySelector('li.course-section[data-sectionname]')
-                ?.getAttribute('data-sectionname') ||
-              document.querySelector('h3.sectionname a, h3.sectionname')?.textContent ||
-              fallbackSection;
-
-            const items = [];
-            document.querySelectorAll('li.activity').forEach((el) => {
-              const desc = (
-                el.querySelector(
-                  '.activity-altcontent, .activity-description, .activity-description-content'
-                )?.innerText || ''
-              )
-                .replace(/\s+/g, ' ')
-                .trim()
-                .slice(0, 600);
-
-              let title = (
-                el.querySelector('[data-activityname]')?.getAttribute('data-activityname') ||
-                el.querySelector('.instancename, a.aalink')?.textContent ||
-                ''
-              )
-                .replace(/\s+/g, ' ')
-                .replace(/\s*File\s*$/i, '')
-                .trim();
-              if (!title && desc) title = desc.slice(0, 80) + (desc.length > 80 ? '…' : '');
-              if (!title) return;
-
-              const href = el.querySelector('a.aalink, a[href*="/mod/"]')?.href || '';
-              const id =
-                el.getAttribute('data-id') ||
-                (href.match(/[?&](?:id|cmid)=(\d+)/i) || [])[1] ||
-                '';
-              items.push({
-                id,
-                type: activityType(el),
-                title,
-                href,
-                section: (sectionName || '').replace(/\s+/g, ' ').trim(),
-                desc,
-              });
-            });
-            return items;
-          }, sec.name);
-
-          if (secData.length) {
-            combinedText += `\n=== SECTION: ${sec.name} @ ${course.title} ===\nItems:\n`;
-            for (const it of secData) {
-              noteAssignHref(it.href);
-              combinedText += `- ITEM_JSON:${JSON.stringify(it)}\n`;
-            }
-          }
-        } catch (err) {
-          console.warn(`[scrape]   section gagal: ${err.message}`);
+          const u = new URL(href);
+          u.hash = '';
+          u.searchParams.delete('sesskey');
+          return u.toString();
+        } catch {
+          return href;
         }
       }
-    } catch (err) {
-      console.warn(`[scrape] Gagal buka course ${course.title}: ${err.message}`);
-    }
-  }
 
-  // Kunjungi halaman tugas (/mod/assign/view.php) untuk Opened/Due + .activity-description
-  const maxAssigns = Number(env.ELEARNING_MAX_ASSIGNS || 15);
-  const assignTimeout = Math.min(Number(env.ELEARNING_ASSIGN_TIMEOUT || 20000), timeout);
-  const assignList = [...assignHrefs].slice(0, maxAssigns);
-  if (assignList.length) {
-    console.log(
-      `[scrape] ${assignList.length} halaman tugas akan dibuka untuk tanggal buka/tutup (timeout ${assignTimeout}ms)...`
-    );
-  }
-
-  for (const href of assignList) {
-    try {
-      console.log(`[scrape]   ↳ assign: ${href}`);
-      await workPage.goto(href, {
-        waitUntil: 'domcontentloaded',
-        timeout: assignTimeout,
-      });
-      await workPage.waitForTimeout(300);
-      const detail = await workPage.evaluate(() => {
-        const descNode = document.querySelector(
-          '#region-main .activity-description, .activity-description, [data-region="activity-description"]'
-        );
-        const descRaw = String(descNode?.innerText || '');
-        const desc = descRaw.replace(/\s+/g, ' ').trim().slice(0, 800);
-
-        // Moodle: tanggal di .activity-dates; fallback region-main (pertahankan newline)
-        const datesRoot =
-          document.querySelector(
-            '#region-main .activity-dates, .activity-dates, .assignment-status'
-          ) || document.querySelector('#region-main') || document.body;
-        const datesText = String(datesRoot.innerText || '').slice(0, 4000);
-
-        function pickDate(labels) {
-          for (const label of labels) {
-            const re = new RegExp(`${label}\\s*:\\s*([^\\n\\r]+)`, 'i');
-            const hit = datesText.match(re) || descRaw.match(re);
-            if (hit) {
-              return String(hit[1] || '')
-                .replace(/\s+/g, ' ')
-                .trim()
-                .slice(0, 120);
-            }
-          }
-          return '';
+      const noteItemLinks = (it, courseTitle) => {
+        const href = it?.href || '';
+        if (!href) return;
+        const clean = normalizeModUrl(href);
+        if (/\/mod\/assign\/view\.php/i.test(clean)) assignSet.add(clean);
+        else if (/\/mod\/quiz\/view\.php/i.test(clean)) quizSet.add(clean);
+        else if (/\/mod\/forum\/view\.php/i.test(clean) && !forumMap.has(clean)) {
+          forumMap.set(clean, { courseTitle, forumTitle: it.title || 'Forum', href: clean });
         }
+      };
 
-        const opened = pickDate([
-          'Opened',
-          'Dibuka',
-          'Allow submissions from',
-          'Mulai',
-        ]);
-        const due = pickDate([
-          'Due date',
-          'Due',
-          'Ditutup',
-          'Tenggat',
-          'Cutoff date',
-          'Cutoff',
-        ]);
+      for (const c of courseResults) {
+        for (const it of c?.items || []) noteItemLinks(it, c.title);
+      }
+      for (const s of sectionResults) {
+        for (const it of s?.items || []) noteItemLinks(it, s.courseTitle);
+      }
 
-        const idMatch = location.href.match(/[?&]id=(\d+)/i);
-        return {
-          id: idMatch ? idMatch[1] : '',
-          href: location.href,
-          type: 'tugas',
-          desc,
-          opened,
-          due,
-          deadline: due || '',
-        };
-      });
+      function pickLabelValue(text, rawText, labels) {
+        for (const label of labels) {
+          const re = new RegExp(`${label}\\s*:\\s*([^\\n\\r]+)`, 'i');
+          const hit = text.match(re) || rawText.match(re);
+          if (hit) return String(hit[1] || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+        }
+        return '';
+      }
 
-      combinedText += `\n=== ASSIGN_DETAIL: __ASSIGN__ ===\n- ITEM_JSON:${JSON.stringify(detail)}\n`;
-      console.log(
-        `[scrape]     opened=${detail.opened || '-'} | due=${detail.due || '-'}`
-      );
-    } catch (err) {
-      console.warn(`[scrape]   assign gagal (${href}): ${err.message}`);
+      const assignList = includeAssignDetails ? [...assignSet].slice(0, maxAssigns) : [];
+      const quizList = includeQuizDetails ? [...quizSet].slice(0, maxQuizzes) : [];
+      const forumList = includeForums ? [...forumMap.values()].slice(0, 20) : [];
+
+      const [assignDetails, quizDetails, forumDiscussions] = await Promise.all([
+        mapLimit(assignList, 6, async (href) => {
+          const doc = await fetchDoc(href, assignTimeout);
+          const descNode = doc.querySelector(
+            '#region-main .activity-description, .activity-description, [data-region="activity-description"]'
+          );
+          const descRaw = String(descNode?.textContent || '');
+          const desc = descRaw.replace(/\s+/g, ' ').trim().slice(0, 800);
+
+          const datesRoot =
+            doc.querySelector('#region-main .activity-dates, .activity-dates, .assignment-status') ||
+            doc.querySelector('#region-main') ||
+            doc.body;
+          const datesText = String(datesRoot?.textContent || '').slice(0, 4000);
+
+          const opened = pickLabelValue(datesText, descRaw, [
+            'Opened',
+            'Dibuka',
+            'Allow submissions from',
+            'Mulai',
+          ]);
+          const due = pickLabelValue(datesText, descRaw, [
+            'Due date',
+            'Due',
+            'Ditutup',
+            'Tenggat',
+            'Cutoff date',
+            'Cutoff',
+          ]);
+
+          const statusMap = {};
+          doc.querySelectorAll('.submissionstatustable tr, .generaltable tr').forEach((tr) => {
+            const k = (tr.querySelector('th, td:first-child')?.textContent || '')
+              .replace(/\s+/g, ' ')
+              .trim()
+              .toLowerCase();
+            const v = (tr.querySelector('td:last-child')?.textContent || '')
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (k && v && k !== v.toLowerCase()) statusMap[k] = v;
+          });
+
+          const idMatch = href.match(/[?&]id=(\d+)/i);
+          return {
+            id: idMatch ? idMatch[1] : '',
+            href,
+            type: 'tugas',
+            desc,
+            opened,
+            due,
+            deadline: due || '',
+            submission_status: statusMap['submission status'] || statusMap['status pengajuan'] || '',
+            grading_status: statusMap['grading status'] || statusMap['status penilaian'] || '',
+            time_remaining: statusMap['time remaining'] || statusMap['waktu tersisa'] || '',
+            grade: statusMap['grade'] || statusMap['nilai'] || '',
+          };
+        }),
+        mapLimit(quizList, 6, async (href) => {
+          const doc = await fetchDoc(href, assignTimeout);
+          const mainText = String(doc.querySelector('#region-main')?.textContent || '')
+            .replace(/\s*(Time limit|Grading method|Attempts allowed|Batas waktu|Metode penilaian|Percobaan yang diperbolehkan)\s*:/gi, '\n$1:')
+            .slice(0, 6000);
+          const descNode = doc.querySelector(
+            '#region-main .quizinfo, #region-main .activity-description, .activity-description'
+          );
+          const descRaw = String(descNode?.textContent || '');
+          const desc = descRaw.replace(/\s+/g, ' ').trim().slice(0, 600);
+
+          const opened = pickLabelValue(mainText, descRaw, ['Opened', 'Dibuka']);
+          const closes = pickLabelValue(mainText, descRaw, ['Closes', 'Ditutup', 'Due']);
+          const time_limit = pickLabelValue(mainText, mainText, ['Time limit', 'Batas waktu']);
+          const attempts_allowed = pickLabelValue(mainText, mainText, [
+            'Attempts allowed',
+            'Percobaan yang diperbolehkan',
+          ]);
+          const grading_method = pickLabelValue(mainText, mainText, ['Grading method', 'Metode penilaian']);
+          const grade =
+            (doc.querySelector('#feedback h3, .quizattemptsummary .c3, .quizgradefeedback')?.textContent || '')
+              .replace(/\s+/g, ' ')
+              .trim()
+              .slice(0, 120);
+
+          const idMatch = href.match(/[?&]id=(\d+)/i);
+          return {
+            id: idMatch ? idMatch[1] : '',
+            href,
+            type: 'kuis',
+            desc,
+            opened,
+            due: closes,
+            deadline: closes || '',
+            time_limit,
+            attempts_allowed,
+            grading_method,
+            grade,
+          };
+        }),
+        mapLimit(forumList, 6, async (f) => {
+          const doc = await fetchDoc(f.href, assignTimeout);
+          const posts = [];
+          doc.querySelectorAll('table.discussion-list tbody tr, tr.discussion').forEach((tr) => {
+            const topicLink = tr.querySelector('th a, td.topic a, a[href*="discuss.php"]');
+            const title = (topicLink?.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!title) return;
+            const href = absUrl(topicLink?.getAttribute('href') || '', f.href);
+            const author = (tr.querySelector('.author, td:nth-child(2)')?.textContent || '')
+              .replace(/\s+/g, ' ')
+              .trim();
+            const date = (tr.querySelector('time, .lastpost, td:last-child')?.textContent || '')
+              .replace(/\s+/g, ' ')
+              .trim();
+            posts.push({
+              matkul: f.courseTitle,
+              forum: f.forumTitle,
+              judul: title,
+              penulis: author,
+              tanggal: date,
+              url: href,
+            });
+          });
+          return posts;
+        }),
+      ]);
+
+      return {
+        calRes,
+        courseResults,
+        sectionResults,
+        assignDetails,
+        quizDetails,
+        forumDiscussions: forumDiscussions.flat().filter((p) => p && !p.__error),
+      };
+    },
+    {
+      calUrl,
+      courses,
+      maxSections,
+      includeAssignDetails,
+      includeQuizDetails,
+      includeForums,
+      maxAssigns,
+      maxQuizzes,
+      assignTimeout,
     }
+  );
+
+  if (typeof fetched.calRes === 'string' && !fetched.calRes.startsWith('__ERR:')) {
+    calendarText = fetched.calRes;
+    combinedText += `\n\n=== CALENDAR UPCOMING ===\n${calendarText}`;
+  } else if (typeof fetched.calRes === 'string') {
+    console.warn(`[scrape] Kalender gagal: ${fetched.calRes.slice(6)}`);
+  }
+
+  for (const c of fetched.courseResults || []) {
+    if (!c || c.__error) {
+      console.warn(`[scrape] Gagal buka course: ${c?.__error || 'unknown'}`);
+      continue;
+    }
+    combinedText += `\n\n=== COURSE: ${c.title} ===\nURL: ${c.url}\n`;
+    if (c.items.length) {
+      combinedText += `Items:\n`;
+      for (const it of c.items) {
+        combinedText += `- ITEM_JSON:${JSON.stringify(it)}\n`;
+      }
+    }
+    if (c.sections.length) {
+      combinedText += `Sections:\n`;
+      for (const s of c.sections.slice(0, 50)) {
+        combinedText += `- ITEM_JSON:${JSON.stringify({
+          id: s.id || '',
+          type: 'section',
+          title: s.name,
+          href: s.href || '',
+          section: s.name,
+          desc: '',
+        })}\n`;
+        combinedText += `- SECTION|name=${s.name}|url=${s.href || ''}|id=${s.id || ''}\n`;
+      }
+    }
+    combinedText += `\n${c.text.slice(0, 6000)}`;
+  }
+
+  for (const s of fetched.sectionResults || []) {
+    if (!s || s.__error || !s.items?.length) continue;
+    combinedText += `\n=== SECTION: ${s.sectionName} @ ${s.courseTitle} ===\nItems:\n`;
+    for (const it of s.items) {
+      combinedText += `- ITEM_JSON:${JSON.stringify(it)}\n`;
+    }
+  }
+
+  for (const detail of fetched.assignDetails || []) {
+    if (!detail || detail.__error) continue;
+    combinedText += `\n=== ASSIGN_DETAIL: __ASSIGN__ ===\n- ITEM_JSON:${JSON.stringify(detail)}\n`;
+  }
+
+  for (const detail of fetched.quizDetails || []) {
+    if (!detail || detail.__error) continue;
+    combinedText += `\n=== QUIZ_DETAIL: __QUIZ__ ===\n- ITEM_JSON:${JSON.stringify(detail)}\n`;
   }
 
   console.log(`[scrape] Total teks dikumpulkan: ${combinedText.length} karakter`);
@@ -930,6 +1011,10 @@ async function scrapeElearning(page, env, context) {
     html: '',
     title: dashboard.title,
     url: dashboard.url,
+    courses: dashboard.courses,
+    dashboardText: dashboard.text,
+    calendarText,
+    forumDiscussions: fetched.forumDiscussions || [],
   };
 }
 

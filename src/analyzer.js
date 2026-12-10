@@ -43,11 +43,12 @@ function normalizeTask(item) {
   const deskripsi = String(item.deskripsi || '').trim();
   const section = String(item.section || '').trim();
   const tipe = String(item.tipe || 'aktivitas').trim();
+  const url = String(item.url || item.href || '').trim();
   if (!matkul && !judul) return null;
 
   const id = buildStableTaskId(matkul, tipe, {
     id: item.id,
-    url: item.url || item.href,
+    url,
     href: item.href,
     judul_tugas: judul,
     title: judul,
@@ -63,6 +64,7 @@ function normalizeTask(item) {
     deskripsi,
     section,
     tipe,
+    url,
   };
 }
 
@@ -82,6 +84,13 @@ function parseItemLine(line) {
         opened: obj.opened || '',
         due: obj.due || '',
         deadline: obj.deadline || obj.due || '',
+        submission_status: obj.submission_status || '',
+        grading_status: obj.grading_status || '',
+        time_remaining: obj.time_remaining || '',
+        grade: obj.grade || '',
+        time_limit: obj.time_limit || '',
+        attempts_allowed: obj.attempts_allowed || '',
+        grading_method: obj.grading_method || '',
       };
     } catch {
       return null;
@@ -148,16 +157,18 @@ function isNoiseItem(type, title, url, desc) {
 
 function extractAssignments(scrapedText) {
   const tasks = [];
-  const assignDetails = new Map(); // modId -> { opened, due, desc }
+  const assignDetails = new Map(); // modId -> assign detail
+  const quizDetails = new Map(); // modId -> quiz detail
   const text = String(scrapedText);
 
-  const blocks = text.split(/===\s*(?:COURSE|SECTION|ASSIGN_DETAIL):\s*/i);
+  const blocks = text.split(/===\s*(?:COURSE|SECTION|ASSIGN_DETAIL|QUIZ_DETAIL):\s*/i);
   for (const block of blocks) {
     if (!block.trim()) continue;
 
     const headerMatch = block.match(/^([^\n=]+)/);
     let matkul = (headerMatch ? headerMatch[1] : 'Unknown').replace(/\s+/g, ' ').trim();
     const isAssignDetail = /^__ASSIGN__/i.test(matkul);
+    const isQuizDetail = /^__QUIZ__/i.test(matkul);
 
     if (/\s@\s/.test(matkul)) {
       matkul = matkul.split(/\s@\s/).pop().trim();
@@ -174,13 +185,32 @@ function extractAssignments(scrapedText) {
       const type = (item.type || 'aktivitas').toLowerCase();
       const modId = extractMoodleModId(item.url, item.id);
 
-      // Detail dari halaman /mod/assign/view.php → simpan untuk merge
+      // Detail dari halaman /mod/assign/view.php & /mod/quiz/view.php → simpan untuk merge
       if (isAssignDetail) {
         if (modId) {
           assignDetails.set(modId, {
             opened: String(item.opened || '').trim(),
             due: String(item.due || item.deadline || '').trim(),
             desc: String(item.desc || '').trim(),
+            submission_status: String(item.submission_status || '').trim(),
+            grading_status: String(item.grading_status || '').trim(),
+            time_remaining: String(item.time_remaining || '').trim(),
+            grade: String(item.grade || '').trim(),
+          });
+        }
+        continue;
+      }
+
+      if (isQuizDetail) {
+        if (modId) {
+          quizDetails.set(modId, {
+            opened: String(item.opened || '').trim(),
+            due: String(item.due || item.deadline || '').trim(),
+            desc: String(item.desc || '').trim(),
+            time_limit: String(item.time_limit || '').trim(),
+            attempts_allowed: String(item.attempts_allowed || '').trim(),
+            grading_method: String(item.grading_method || '').trim(),
+            grade: String(item.grade || '').trim(),
           });
         }
         continue;
@@ -223,24 +253,35 @@ function extractAssignments(scrapedText) {
     }
   }
 
-  // Merge tanggal/deskripsi dari halaman assign
+  // Merge tanggal/deskripsi/status dari halaman assign & quiz
   for (const t of tasks) {
-    if (t.tipe !== 'tugas') continue;
+    if (t.tipe !== 'tugas' && t.tipe !== 'kuis') continue;
     const modId = (t.id.match(/_(\d+)$/) || [])[1] || '';
-    const detail = modId ? assignDetails.get(modId) : null;
+    const detail = modId
+      ? t.tipe === 'tugas'
+        ? assignDetails.get(modId)
+        : quizDetails.get(modId)
+      : null;
     if (!detail) continue;
     if (detail.opened) t.opened = detail.opened;
     if (detail.due) {
       t.due = detail.due;
       t.deadline = detail.due;
     }
-    // Deskripsi dari halaman assign lebih lengkap; jangan timpa jika sama dengan judul
+    // Deskripsi dari halaman assign/quiz lebih lengkap; jangan timpa jika sama dengan judul
     if (
       detail.desc &&
       detail.desc.localeCompare(t.judul_tugas, undefined, { sensitivity: 'accent' }) !== 0
     ) {
       t.deskripsi = detail.desc.slice(0, 500);
     }
+    if (detail.submission_status) t.submission_status = detail.submission_status;
+    if (detail.grading_status) t.grading_status = detail.grading_status;
+    if (detail.time_remaining) t.time_remaining = detail.time_remaining;
+    if (detail.grade) t.grade = detail.grade;
+    if (detail.time_limit) t.time_limit = detail.time_limit;
+    if (detail.attempts_allowed) t.attempts_allowed = detail.attempts_allowed;
+    if (detail.grading_method) t.grading_method = detail.grading_method;
   }
 
   const seen = new Set();

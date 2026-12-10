@@ -6,6 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",
+    "mcp": "node src/mcp-server.js",
     "setup:browser": "npx playwright install chromium",
     "authorize": "node scripts/authorize-gmail.js"
   },
@@ -21,9 +22,11 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "axios": "^1.7.9",
     "dotenv": "^16.4.7",
     "googleapis": "^144.0.0",
-    "playwright": "^1.49.1"
+    "playwright": "^1.49.1",
+    "zod": "^4.6.7"
   }
 }

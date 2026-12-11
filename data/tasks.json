@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-10T21:33:19.853Z",
-  "run_id": 48652443424,
-  "count": 175,
+  "updated_at": "2026-12-11T11:14:38.718Z",
+  "run_id": 48771062466,
+  "count": 178,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -224,6 +224,28 @@
       "deskripsi": ""
     },
     {
+      "id": "Deep_Learning_22D_file_883651",
+      "matkul": "Deep Learning (22D)",
+      "judul": "materi 12 dl",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-12: Arsitektur CNN Modern (11-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Deep_Learning_22D_file_883795",
+      "matkul": "Deep Learning (22D)",
+      "judul": "Kuis TTE-12-NN-kelas-22D1-20261",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-12: Arsitektur CNN Modern (11-12-2026)",
+      "deskripsi": ""
+    },
+    {
       "id": "Deep_Learning_22D_section_589141",
       "matkul": "Deep Learning (22D)",
       "judul": "TTE-01: Pengantar Kuliah (18-9-2026)",
@@ -342,6 +364,17 @@
       "due": "",
       "type": "section",
       "section": "TTE-11: Transfer Learning dan Fine-Tuning (4-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Deep_Learning_22D_section_589152",
+      "matkul": "Deep Learning (22D)",
+      "judul": "TTE-12: Arsitektur CNN Modern (11-12-2026)",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "TTE-12: Arsitektur CNN Modern (11-12-2026)",
       "deskripsi": ""
     },
     {

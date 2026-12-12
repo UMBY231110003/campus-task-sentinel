@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-12T04:42:00.802Z",
-  "run_id": 48932054363,
-  "count": 178,
+  "updated_at": "2026-12-12T21:12:59.592Z",
+  "run_id": 49026788189,
+  "count": 183,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -1377,6 +1377,61 @@
       "type": "file",
       "section": "Minggu 11 : Jumat 4 Des 2026 : 20.00 WIB : Online",
       "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_file_884312",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "TKPP 12 - Seleksi Ciri",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_file_884313",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "TKPP 12 - Contoh dan Tugas",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_link_884314",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Link Pengumpulan Usulan Judul Project UAS TKPP 22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "link",
+      "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
+      "deskripsi": "Paling lambat 16 Des 2026."
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_kuis_884321",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "ASN7 TKPP 22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "kuis",
+      "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
+      "deskripsi": "ASN7, mulai bisa diakses Senin 14 Des 2026. Waktu untuk mengerjakan kurleb 1 minggu, dan wajib mengerjakan 2x (2x trial). Wajib dikerjakan oleh semua peserta kuliah, tidak ada perbaikan lagi setelah ini untuk ASN7."
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_tugas_884324",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Perbaikan UTS TKPP 22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "tugas",
+      "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
+      "deskripsi": "Perbaikan UTS dilaksanakan online pada Senin, 14 Des 2026 pukul 21.00 – 23.00 WIB.. Wajib dikerjakan bagi peserta kuliah yang memenuhi syarat (1) Mengikuti UTS (2) Skor UTS di bawah 50. KERJAKAN DENGAN SUNGGUH-SUNGGUH, SCAN DAN UNGGAH HANYA MELALUI WEB INI. GUNAKAN TULISAN TANGAN ANDA SENDIRI. SETIAP HASIL HARUS ADA CARA DAN PROSES UNTUK MENEMUKANNYA. JIKA ANDA TIDAK MELAKUKAN SESUAI KETENTUAN DI ATAS, MAKA ANDA TETAP TIDAK LULUS"
     },
     {
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589259",

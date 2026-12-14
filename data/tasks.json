@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-14T01:27:37.608Z",
-  "run_id": 49191712362,
-  "count": 183,
+  "updated_at": "2026-12-14T16:31:25.589Z",
+  "run_id": 49335544212,
+  "count": 184,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -1415,9 +1415,9 @@
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_kuis_884321",
       "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
       "judul": "ASN7 TKPP 22D",
-      "deadline": "",
-      "opened": "",
-      "due": "",
+      "deadline": "Monday, 21 December 2026, 8:00 PM",
+      "opened": "Monday, 14 December 2026, 8:00 PM",
+      "due": "Monday, 21 December 2026, 8:00 PM",
       "type": "kuis",
       "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
       "deskripsi": "ASN7, mulai bisa diakses Senin 14 Des 2026. Waktu untuk mengerjakan kurleb 1 minggu, dan wajib mengerjakan 2x (2x trial). Wajib dikerjakan oleh semua peserta kuliah, tidak ada perbaikan lagi setelah ini untuk ASN7."
@@ -1848,7 +1848,7 @@
       "opened": "",
       "due": "",
       "type": "file",
-      "section": "Minggu 12 : S Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
+      "section": "Minggu 12 : Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
       "deskripsi": ""
     },
     {
@@ -1859,7 +1859,7 @@
       "opened": "",
       "due": "",
       "type": "link",
-      "section": "Minggu 12 : S Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
+      "section": "Minggu 12 : Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
       "deskripsi": "To join the video meeting, click this link: https://meet.google.com/vxj-uihk-pewOtherwise, to join by phone, dial +1 252-346-6434 and enter this PIN: 204 428 792#"
     },
     {
@@ -1870,7 +1870,7 @@
       "opened": "Wednesday, 9 December 2026, 5:00 PM",
       "due": "Wednesday, 16 December 2026, 5:00 PM",
       "type": "kuis",
-      "section": "Minggu 12 : S Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
+      "section": "Minggu 12 : Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
       "deskripsi": "1. ASN7, mulai Rabu 9 Des 2026. Waktu untuk mengerjakan kurleb 1 minggu, dan wajib mengerjakan 2x (2x trial). Wajib dikerjakan oleh semua peserta kuliah, tidak ada perbaikan lagi setelah ini untuk ASN7."
     },
     {
@@ -1881,7 +1881,7 @@
       "opened": "",
       "due": "",
       "type": "tugas",
-      "section": "Minggu 12 : S Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
+      "section": "Minggu 12 : Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
       "deskripsi": "Perbaikan UTS dilaksanakan online pada Kamis, 10 Des 2026 pukul 21.00 – 23.00 WIB. Wajib dikerjakan bagi peserta kuliah yang memenuhi syarat (1) Mengikuti UTS (2) Skor UTS di bawah 50. KERJAKAN DENGAN SUNGGUH-SUNGGUH, SCAN DAN UNGGAH HANYA MELALUI WEB INI. GUNAKAN TULISAN TANGAN ANDA SENDIRI. SETIAP HASIL HARUS ADA CARA DAN PROSES UNTUK MENEMUKANNYA. JIKA ANDA TIDAK MELAKUKAN SESUAI KETENTUAN DI ATAS, MAKA ANDA TETAP TIDAK LULUS"
     },
     {
@@ -2008,12 +2008,23 @@
     {
       "id": "Teknik_Pengolahan_Citra_22D_section_587655",
       "matkul": "Teknik Pengolahan Citra (22D)",
-      "judul": "Minggu 12 : S Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
+      "judul": "Minggu 12 : Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
       "deadline": "",
       "opened": "",
       "due": "",
       "type": "section",
-      "section": "Minggu 12 : S Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
+      "section": "Minggu 12 : Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_section_587656",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Minggu 13 : Selasa 15 Des 2026 : 17.00 WIB : Video Conference",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "Minggu 13 : Selasa 15 Des 2026 : 17.00 WIB : Video Conference",
       "deskripsi": ""
     }
   ]

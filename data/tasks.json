@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-14T16:31:25.589Z",
-  "run_id": 49335544212,
-  "count": 184,
+  "updated_at": "2026-12-15T13:32:48.913Z",
+  "run_id": 49551783397,
+  "count": 187,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -1883,6 +1883,39 @@
       "type": "tugas",
       "section": "Minggu 12 : Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
       "deskripsi": "Perbaikan UTS dilaksanakan online pada Kamis, 10 Des 2026 pukul 21.00 – 23.00 WIB. Wajib dikerjakan bagi peserta kuliah yang memenuhi syarat (1) Mengikuti UTS (2) Skor UTS di bawah 50. KERJAKAN DENGAN SUNGGUH-SUNGGUH, SCAN DAN UNGGAH HANYA MELALUI WEB INI. GUNAKAN TULISAN TANGAN ANDA SENDIRI. SETIAP HASIL HARUS ADA CARA DAN PROSES UNTUK MENEMUKANNYA. JIKA ANDA TIDAK MELAKUKAN SESUAI KETENTUAN DI ATAS, MAKA ANDA TETAP TIDAK LULUS"
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_file_885070",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "TPC 13 - Kompresi Citra",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "Minggu 13 : Selasa 15 Des 2026 : 17.00 WIB : Video Conference",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_link_885231",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Link Vicon Minggu 13",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "link",
+      "section": "Minggu 13 : Selasa 15 Des 2026 : 17.00 WIB : Video Conference",
+      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/zzm-nbot-gbkOtherwise, to join by phone, dial +1 337-346-2822 and enter this PIN: 721 023 135#"
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_tugas_885242",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Hasil Review Usulan Citra untuk Project UAS",
+      "deadline": "Friday, 18 December 2026, 8:00 PM",
+      "opened": "Tuesday, 15 December 2026, 8:00 PM",
+      "due": "Friday, 18 December 2026, 8:00 PM",
+      "type": "tugas",
+      "section": "Minggu 13 : Selasa 15 Des 2026 : 17.00 WIB : Video Conference",
+      "deskripsi": "Bagi yang saya minta ganti citra dll maka segera kerjakan, paling lambat Jumat 18 Des 2026. Bagi yang disetujui maka tunggu instruksi tahap 2, tidak diperbolehkan ganti citra apapun alasannya. Citra Project UAS TPC 22D.pdf 15 December 2026, 7:13 PM"
     },
     {
       "id": "Teknik_Pengolahan_Citra_22D_section_587644",

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T06:51:16.179Z",
-  "run_id": 49738307729,
+  "updated_at": "2026-12-16T18:31:35.460Z",
+  "run_id": 49872436575,
   "count": 187,
   "tasks": [
     {
@@ -617,6 +617,17 @@
       "due": "",
       "type": "section",
       "section": "Pertemuan 12",
+      "deskripsi": ""
+    },
+    {
+      "id": "Logika_Fuzzy_22D_section_588166",
+      "matkul": "Logika Fuzzy (22D)",
+      "judul": "Pertemuan 13",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "Pertemuan 13",
       "deskripsi": ""
     },
     {
@@ -1401,17 +1412,6 @@
       "deskripsi": ""
     },
     {
-      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_link_884314",
-      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
-      "judul": "Link Pengumpulan Usulan Judul Project UAS TKPP 22D",
-      "deadline": "",
-      "opened": "",
-      "due": "",
-      "type": "link",
-      "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
-      "deskripsi": "Paling lambat 16 Des 2026."
-    },
-    {
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_kuis_884321",
       "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
       "judul": "ASN7 TKPP 22D",
@@ -1866,9 +1866,9 @@
       "id": "Teknik_Pengolahan_Citra_22D_kuis_883098",
       "matkul": "Teknik Pengolahan Citra (22D)",
       "judul": "ASN7 TPC 22D",
-      "deadline": "Wednesday, 16 December 2026, 5:00 PM",
-      "opened": "Wednesday, 9 December 2026, 5:00 PM",
-      "due": "Wednesday, 16 December 2026, 5:00 PM",
+      "deadline": "",
+      "opened": "",
+      "due": "",
       "type": "kuis",
       "section": "Minggu 12 : Selasa 8 Des 2026 : 17.00 WIB : Video Conference",
       "deskripsi": "1. ASN7, mulai Rabu 9 Des 2026. Waktu untuk mengerjakan kurleb 1 minggu, dan wajib mengerjakan 2x (2x trial). Wajib dikerjakan oleh semua peserta kuliah, tidak ada perbaikan lagi setelah ini untuk ASN7."

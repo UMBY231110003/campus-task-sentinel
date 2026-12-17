@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-16T18:31:35.460Z",
-  "run_id": 49872436575,
-  "count": 187,
+  "updated_at": "2026-12-17T01:12:13.107Z",
+  "run_id": 49948282759,
+  "count": 188,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -1563,6 +1563,17 @@
       "due": "",
       "type": "section",
       "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589271",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
       "deskripsi": ""
     },
     {

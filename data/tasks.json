@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T07:28:08.399Z",
-  "run_id": 50248179311,
-  "count": 189,
+  "updated_at": "2026-12-18T14:30:07.255Z",
+  "run_id": 50315675462,
+  "count": 191,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -1437,6 +1437,28 @@
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_file_886091",
       "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
       "judul": "TKPP 13 - Seleksi Ciri (2)",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_link_886308",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Link Vicon Minggu 13",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "link",
+      "section": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
+      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/jxe-dhda-tzsOtherwise, to join by phone, dial +1 405-458-8518 and enter this PIN: 638 195 151#"
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_file_886379",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Hasil Review Usulan Judul Project UAS TKPP 22D",
       "deadline": "",
       "opened": "",
       "due": "",

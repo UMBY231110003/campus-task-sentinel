@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T01:04:30.853Z",
-  "run_id": 50197829647,
-  "count": 188,
+  "updated_at": "2026-12-18T07:28:08.399Z",
+  "run_id": 50248179311,
+  "count": 189,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -1432,6 +1432,17 @@
       "type": "tugas",
       "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
       "deskripsi": "Perbaikan UTS dilaksanakan online pada Senin, 14 Des 2026 pukul 21.00 – 23.00 WIB.. Wajib dikerjakan bagi peserta kuliah yang memenuhi syarat (1) Mengikuti UTS (2) Skor UTS di bawah 50. KERJAKAN DENGAN SUNGGUH-SUNGGUH, SCAN DAN UNGGAH HANYA MELALUI WEB INI. GUNAKAN TULISAN TANGAN ANDA SENDIRI. SETIAP HASIL HARUS ADA CARA DAN PROSES UNTUK MENEMUKANNYA. JIKA ANDA TIDAK MELAKUKAN SESUAI KETENTUAN DI ATAS, MAKA ANDA TETAP TIDAK LULUS"
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_file_886091",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "TKPP 13 - Seleksi Ciri (2)",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
+      "deskripsi": ""
     },
     {
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589259",

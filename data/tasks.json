@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T14:30:07.255Z",
-  "run_id": 50315675462,
-  "count": 191,
+  "updated_at": "2026-12-19T00:57:52.674Z",
+  "run_id": 50421733974,
+  "count": 198,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -246,6 +246,28 @@
       "deskripsi": ""
     },
     {
+      "id": "Deep_Learning_22D_file_886449",
+      "matkul": "Deep Learning (22D)",
+      "judul": "materi 13 dl update",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-13: Peningkatan Kinerja DL (18-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Deep_Learning_22D_file_886448",
+      "matkul": "Deep Learning (22D)",
+      "judul": "Kuis TTE-13-NN-kelas-22D1-20261",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-13: Peningkatan Kinerja DL (18-12-2026)",
+      "deskripsi": ""
+    },
+    {
       "id": "Deep_Learning_22D_section_589141",
       "matkul": "Deep Learning (22D)",
       "judul": "TTE-01: Pengantar Kuliah (18-9-2026)",
@@ -375,6 +397,17 @@
       "due": "",
       "type": "section",
       "section": "TTE-12: Arsitektur CNN Modern (11-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Deep_Learning_22D_section_589153",
+      "matkul": "Deep Learning (22D)",
+      "judul": "TTE-13: Peningkatan Kinerja DL (18-12-2026)",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "TTE-13: Peningkatan Kinerja DL (18-12-2026)",
       "deskripsi": ""
     },
     {
@@ -873,6 +906,28 @@
       "deskripsi": ""
     },
     {
+      "id": "Metodologi_Riset_Teknologi_Informasi_22D_file_886406",
+      "matkul": "Metodologi Riset Teknologi Informasi (22D)",
+      "judul": "Modul-13-Analisa Kualitatif dalam Penelitian-Slide",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-13: Analisa Kualitatif dalam penelitian (17-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Metodologi_Riset_Teknologi_Informasi_22D_file_886405",
+      "matkul": "Metodologi Riset Teknologi Informasi (22D)",
+      "judul": "Kuis TTE-13-MP-kelas-22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-13: Analisa Kualitatif dalam penelitian (17-12-2026)",
+      "deskripsi": ""
+    },
+    {
       "id": "Metodologi_Riset_Teknologi_Informasi_22D_section_587679",
       "matkul": "Metodologi Riset Teknologi Informasi (22D)",
       "judul": "TTE-01: Pengantar Kuliah (17-9-2026)",
@@ -1002,6 +1057,17 @@
       "due": "",
       "type": "section",
       "section": "TTE-12: Analisa Kuantitatif Dalam Penelitian (10-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Metodologi_Riset_Teknologi_Informasi_22D_section_587691",
+      "matkul": "Metodologi Riset Teknologi Informasi (22D)",
+      "judul": "TTE-13: Analisa Kualitatif dalam penelitian (17-12-2026)",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "TTE-13: Analisa Kualitatif dalam penelitian (17-12-2026)",
       "deskripsi": ""
     },
     {
@@ -1465,6 +1531,17 @@
       "type": "file",
       "section": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
       "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_link_886384",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Link Pengumpulan Revisi atau Usulan Baru Judul Project UAS TKPP 22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "link",
+      "section": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
+      "deskripsi": "Revisi paling lambat Senin 21 Des 2026. Yang sudah disetujui tidak diperbolehkan ganti judul dengan alasan apapun. Yang belum mengajukan, ini kesempatan terakhir, jika tidak mengajukan maka dianggap mundur dari UAS."
     },
     {
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589259",

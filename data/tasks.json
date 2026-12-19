@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-19T00:57:52.674Z",
-  "run_id": 50421733974,
-  "count": 198,
+  "updated_at": "2026-12-19T13:41:56.757Z",
+  "run_id": 50494294267,
+  "count": 200,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -532,6 +532,17 @@
       "deskripsi": "Kuliah pertemuan 7 dilaksanakan offline Rabu, 28 Oktober 2026 Jam 18.30 di ruang 209"
     },
     {
+      "id": "Logika_Fuzzy_22D_tugas_886790",
+      "matkul": "Logika Fuzzy (22D)",
+      "judul": "ASSESMENT 7",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "tugas",
+      "section": "ASSESMENT 7 DAN JUDUL TUBES",
+      "deskripsi": "Kerjakan Mandiri dan jujur Wajib dikumpulkan maksimal senin tgl 23 des 2026 Jam 23.00"
+    },
+    {
       "id": "Logika_Fuzzy_22D_section_588155",
       "matkul": "Logika Fuzzy (22D)",
       "judul": "Pertemuan 1",
@@ -661,6 +672,17 @@
       "due": "",
       "type": "section",
       "section": "Pertemuan 13",
+      "deskripsi": ""
+    },
+    {
+      "id": "Logika_Fuzzy_22D_section_588167",
+      "matkul": "Logika Fuzzy (22D)",
+      "judul": "ASSESMENT 7 DAN JUDUL TUBES",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "ASSESMENT 7 DAN JUDUL TUBES",
       "deskripsi": ""
     },
     {

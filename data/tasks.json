@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-19T13:41:56.757Z",
-  "run_id": 50494294267,
-  "count": 200,
+  "updated_at": "2026-12-19T17:58:48.319Z",
+  "run_id": 50520389095,
+  "count": 202,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -2061,6 +2061,17 @@
       "deskripsi": "Bagi yang saya minta ganti citra dll maka segera kerjakan, paling lambat Jumat 18 Des 2026. Bagi yang disetujui maka tunggu instruksi tahap 2, tidak diperbolehkan ganti citra apapun alasannya. Citra Project UAS TPC 22D.pdf 15 December 2026, 7:13 PM"
     },
     {
+      "id": "Teknik_Pengolahan_Citra_22D_tugas_886880",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Review V.2 Usulan Citra Project UAS TPC 22D",
+      "deadline": "Monday, 21 December 2026, 11:59 PM",
+      "opened": "Saturday, 19 December 2026, 12:00 AM",
+      "due": "Monday, 21 December 2026, 11:59 PM",
+      "type": "tugas",
+      "section": "UPDATE REVIEW CITRA USULAN CITRA PROJECT UAS TPC 22D",
+      "deskripsi": "Bagi yang saya minta ganti citra dll maka segera kerjakan, paling lambat Senin 21 Des 2026, INI KESEMPATAN TERAKHIR UNTUK REVISI DAN MENGAJUKAN, LIHAT DAN BACA USULAN YANG SUDAH SAYA SETUJUI SEBAGAI REFERENSI. Bagi yang disetujui maka tunggu instruksi tahap 2, tidak diperbolehkan ganti citra apapun alasannya. Citra Project UAS TPC 22D - V.2.pdf 19 December 2026, 9:31 PM"
+    },
+    {
       "id": "Teknik_Pengolahan_Citra_22D_section_587644",
       "matkul": "Teknik Pengolahan Citra (22D)",
       "judul": "PENGUMUMAN",
@@ -2201,6 +2212,17 @@
       "due": "",
       "type": "section",
       "section": "Minggu 13 : Selasa 15 Des 2026 : 17.00 WIB : Video Conference",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_section_587657",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "UPDATE REVIEW CITRA USULAN CITRA PROJECT UAS TPC 22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "UPDATE REVIEW CITRA USULAN CITRA PROJECT UAS TPC 22D",
       "deskripsi": ""
     }
   ]

@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T11:19:31.865Z",
-  "run_id": 50788886324,
-  "count": 202,
+  "updated_at": "2026-12-21T20:32:13.946Z",
+  "run_id": 50892359616,
+  "count": 201,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -1503,9 +1503,9 @@
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_kuis_884321",
       "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
       "judul": "ASN7 TKPP 22D",
-      "deadline": "Monday, 21 December 2026, 8:00 PM",
-      "opened": "Monday, 14 December 2026, 8:00 PM",
-      "due": "Monday, 21 December 2026, 8:00 PM",
+      "deadline": "",
+      "opened": "",
+      "due": "",
       "type": "kuis",
       "section": "Minggu 12 : Jumat 11 Des 2026 : 20.00 WIB : Kuliah Online + ASN7 + Perbaikan UTS",
       "deskripsi": "ASN7, mulai bisa diakses Senin 14 Des 2026. Waktu untuk mengerjakan kurleb 1 minggu, dan wajib mengerjakan 2x (2x trial). Wajib dikerjakan oleh semua peserta kuliah, tidak ada perbaikan lagi setelah ini untuk ASN7."
@@ -1553,17 +1553,6 @@
       "type": "file",
       "section": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
       "deskripsi": ""
-    },
-    {
-      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_link_886384",
-      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
-      "judul": "Link Pengumpulan Revisi atau Usulan Baru Judul Project UAS TKPP 22D",
-      "deadline": "",
-      "opened": "",
-      "due": "",
-      "type": "link",
-      "section": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
-      "deskripsi": "Revisi paling lambat Senin 21 Des 2026. Yang sudah disetujui tidak diperbolehkan ganti judul dengan alasan apapun. Yang belum mengajukan, ini kesempatan terakhir, jika tidak mengajukan maka dianggap mundur dari UAS."
     },
     {
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589259",

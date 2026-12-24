@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23T15:30:29.281Z",
-  "run_id": 51369142913,
+  "updated_at": "2026-12-24T02:02:54.492Z",
+  "run_id": 51487559637,
   "count": 202,
   "tasks": [
     {
@@ -535,12 +535,12 @@
       "id": "Logika_Fuzzy_22D_tugas_886790",
       "matkul": "Logika Fuzzy (22D)",
       "judul": "ASSESMENT 7",
-      "deadline": "Wednesday, 23 December 2026, 11:00 PM",
-      "opened": "Wednesday, 23 December 2026, 12:00 AM",
-      "due": "Wednesday, 23 December 2026, 11:00 PM",
+      "deadline": "",
+      "opened": "",
+      "due": "",
       "type": "tugas",
       "section": "ASSESMENT 7 DAN JUDUL TUBES",
-      "deskripsi": "Kerjakan Mandiri dan jujur Wajib dikumpulkan maksimal senin tgl 23 des 2026 Jam 23.00 ASN logika fuzzy-.pdf 19 December 2026, 3:31 PM"
+      "deskripsi": "Kerjakan Mandiri dan jujur Wajib dikumpulkan maksimal senin tgl 23 des 2026 Jam 23.00"
     },
     {
       "id": "Logika_Fuzzy_22D_section_588155",

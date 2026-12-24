@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T11:02:37.366Z",
-  "run_id": 51571016542,
-  "count": 204,
+  "updated_at": "2026-12-24T18:01:08.240Z",
+  "run_id": 51639423170,
+  "count": 207,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -950,6 +950,28 @@
       "deskripsi": ""
     },
     {
+      "id": "Metodologi_Riset_Teknologi_Informasi_22D_file_889613",
+      "matkul": "Metodologi Riset Teknologi Informasi (22D)",
+      "judul": "Modul-15-Laporan Penelitian-Slide-c-update",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-14: Laporan Penelitian (24-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Metodologi_Riset_Teknologi_Informasi_22D_file_889612",
+      "matkul": "Metodologi Riset Teknologi Informasi (22D)",
+      "judul": "Kuis TTE-14-MP-kelas-22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-14: Laporan Penelitian (24-12-2026)",
+      "deskripsi": ""
+    },
+    {
       "id": "Metodologi_Riset_Teknologi_Informasi_22D_section_587679",
       "matkul": "Metodologi Riset Teknologi Informasi (22D)",
       "judul": "TTE-01: Pengantar Kuliah (17-9-2026)",
@@ -1090,6 +1112,17 @@
       "due": "",
       "type": "section",
       "section": "TTE-13: Analisa Kualitatif dalam penelitian (17-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Metodologi_Riset_Teknologi_Informasi_22D_section_587692",
+      "matkul": "Metodologi Riset Teknologi Informasi (22D)",
+      "judul": "TTE-14: Laporan Penelitian (24-12-2026)",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "TTE-14: Laporan Penelitian (24-12-2026)",
       "deskripsi": ""
     },
     {

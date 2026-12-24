@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T02:02:54.492Z",
-  "run_id": 51487559637,
-  "count": 202,
+  "updated_at": "2026-12-24T11:02:37.366Z",
+  "run_id": 51571016542,
+  "count": 204,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -2059,6 +2059,28 @@
       "type": "tugas",
       "section": "UPDATE REVIEW CITRA USULAN CITRA PROJECT UAS TPC 22D",
       "deskripsi": "Bagi yang saya minta ganti citra dll maka segera kerjakan, paling lambat Senin 21 Des 2026, INI KESEMPATAN TERAKHIR UNTUK REVISI DAN MENGAJUKAN, LIHAT DAN BACA USULAN YANG SUDAH SAYA SETUJUI SEBAGAI REFERENSI. Bagi yang disetujui maka tunggu instruksi tahap 2, tidak diperbolehkan ganti citra apapun alasannya. Citra Project UAS TPC 22D - V.2.pdf 19 December 2026, 9:31 PM"
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_tugas_889520",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Review V.3 Usulan Citra Project UAS TPC 22D",
+      "deadline": "Saturday, 26 December 2026, 12:00 PM",
+      "opened": "Thursday, 24 December 2026, 12:00 PM",
+      "due": "Saturday, 26 December 2026, 12:00 PM",
+      "type": "tugas",
+      "section": "UPDATE REVIEW CITRA USULAN CITRA PROJECT UAS TPC 22D",
+      "deskripsi": "Bagi yang sudah mengusulkan dan belum disetujui, kesempatan hanya 1x lagi, setelah itu saya tutup usulan. Paling lambat Sabtu, 26 Des 2026. Citra Project UAS TPC 22D - V.3.pdf 24 December 2026, 11:20 AM"
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_file_889509",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "TPC 14 - Representasi dan Deskripsi Citra",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "Minggu 14 : Selasa 22 Des 2026 : 17.00 WIB : Online",
+      "deskripsi": ""
     },
     {
       "id": "Teknik_Pengolahan_Citra_22D_section_587644",

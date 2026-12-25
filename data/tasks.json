@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25T11:13:28.546Z",
-  "run_id": 51775912503,
-  "count": 207,
+  "updated_at": "2026-12-25T18:02:02.991Z",
+  "run_id": 51825800324,
+  "count": 210,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -268,6 +268,28 @@
       "deskripsi": ""
     },
     {
+      "id": "Deep_Learning_22D_file_889793",
+      "matkul": "Deep Learning (22D)",
+      "judul": "materi 14 dl update",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-14: Object Detection (25-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Deep_Learning_22D_file_889792",
+      "matkul": "Deep Learning (22D)",
+      "judul": "Kuis TTE-14-NN-kelas-22D1-20261",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "TTE-14: Object Detection (25-12-2026)",
+      "deskripsi": ""
+    },
+    {
       "id": "Deep_Learning_22D_section_589141",
       "matkul": "Deep Learning (22D)",
       "judul": "TTE-01: Pengantar Kuliah (18-9-2026)",
@@ -408,6 +430,17 @@
       "due": "",
       "type": "section",
       "section": "TTE-13: Peningkatan Kinerja DL (18-12-2026)",
+      "deskripsi": ""
+    },
+    {
+      "id": "Deep_Learning_22D_section_589154",
+      "matkul": "Deep Learning (22D)",
+      "judul": "TTE-14: Object Detection (25-12-2026)",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "TTE-14: Object Detection (25-12-2026)",
       "deskripsi": ""
     },
     {

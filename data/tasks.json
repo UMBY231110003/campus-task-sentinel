@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28T08:58:38.102Z",
-  "run_id": 52261237947,
-  "count": 210,
+  "updated_at": "2026-12-29T04:04:55.677Z",
+  "run_id": 52445683189,
+  "count": 211,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -2311,6 +2311,17 @@
       "due": "",
       "type": "section",
       "section": "Minggu 14 : Selasa 22 Des 2026 : 17.00 WIB : Online",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_section_587659",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Minggu 15 : Selasa 29 Des 2026 : 17.00 WIB : Video Conference",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "Minggu 15 : Selasa 29 Des 2026 : 17.00 WIB : Video Conference",
       "deskripsi": ""
     }
   ]

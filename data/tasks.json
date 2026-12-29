@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T04:04:55.677Z",
-  "run_id": 52445683189,
-  "count": 211,
+  "updated_at": "2026-12-29T14:08:38.853Z",
+  "run_id": 52537615859,
+  "count": 217,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -2149,6 +2149,61 @@
       "deskripsi": ""
     },
     {
+      "id": "Teknik_Pengolahan_Citra_22D_link_891220",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Link Vicon Minggu 15",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "link",
+      "section": "Minggu 15 : Selasa 29 Des 2026 : 17.00 WIB : Video Conference",
+      "deskripsi": "To join the video meeting, click this link: https://meet.google.com/qco-wqii-pybOtherwise, to join by phone, dial +1 725-999-2320 and enter this PIN: 809 255 979#"
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_link_891258",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Link Evaluasi AKAD",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "link",
+      "section": "Minggu 15 : Selasa 29 Des 2026 : 17.00 WIB : Video Conference",
+      "deskripsi": "Teman-teman tolong diisi kuesioner pada link di atas ya, paling lambat 8 Januari 2027 pukul 10.00 WIB."
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_forum_891272",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Konfirmasi Perkuliahan",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "forum",
+      "section": "Minggu 15 : Selasa 29 Des 2026 : 17.00 WIB : Video Conference",
+      "deskripsi": "MUHAMMAD FATKUROZI NIM 231110040, tolong saya dibantu klik konfirmasi perkuliahan pada minggu 3 - 15 ya, kode kelas 2146989838. Terimakasih sebelumnya."
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_file_891280",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Persetujuan Usulan Citra Final Untuk Project UAS TPC 22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "project uas tpc",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_tugas_891286",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "Project UAS TPC 22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "tugas",
+      "section": "project uas tpc",
+      "deskripsi": ""
+    },
+    {
       "id": "Teknik_Pengolahan_Citra_22D_section_587644",
       "matkul": "Teknik Pengolahan Citra (22D)",
       "judul": "PENGUMUMAN",
@@ -2322,6 +2377,17 @@
       "due": "",
       "type": "section",
       "section": "Minggu 15 : Selasa 29 Des 2026 : 17.00 WIB : Video Conference",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Pengolahan_Citra_22D_section_587660",
+      "matkul": "Teknik Pengolahan Citra (22D)",
+      "judul": "project uas tpc",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "project uas tpc",
       "deskripsi": ""
     }
   ]

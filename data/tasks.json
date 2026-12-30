@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T21:58:25.163Z",
-  "run_id": 52622416061,
-  "count": 217,
+  "updated_at": "2026-12-30T11:25:33.558Z",
+  "run_id": 52739859591,
+  "count": 222,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -576,6 +576,17 @@
       "deskripsi": "Kerjakan Mandiri dan jujur Wajib dikumpulkan maksimal senin tgl 23 des 2026 Jam 23.00"
     },
     {
+      "id": "Logika_Fuzzy_22D_label_891561",
+      "matkul": "Logika Fuzzy (22D)",
+      "judul": "Soal UAS",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "label",
+      "section": "Pertemuan ke 15 - soal UAS",
+      "deskripsi": "Pengumpulan UAS pada saat ujian berlangsung via e-learning"
+    },
+    {
       "id": "Logika_Fuzzy_22D_section_588155",
       "matkul": "Logika Fuzzy (22D)",
       "judul": "Pertemuan 1",
@@ -716,6 +727,17 @@
       "due": "",
       "type": "section",
       "section": "ASSESMENT 7 DAN JUDUL TUBES",
+      "deskripsi": ""
+    },
+    {
+      "id": "Logika_Fuzzy_22D_section_588168",
+      "matkul": "Logika Fuzzy (22D)",
+      "judul": "Pertemuan ke 15 - soal UAS",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "Pertemuan ke 15 - soal UAS",
       "deskripsi": ""
     },
     {
@@ -1621,6 +1643,17 @@
       "deskripsi": ""
     },
     {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_file_891693",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "TKPP 14 - Class Separability Measure",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "Minggu 14 : Jumat 25 Des 2026 : 20.00 WIB : Online",
+      "deskripsi": ""
+    },
+    {
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589259",
       "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
       "judul": "PENGUMUMAN",
@@ -1761,6 +1794,28 @@
       "due": "",
       "type": "section",
       "section": "Minggu 13 : Jumat 18 Des 2026 : 20.00 WIB : Video Conference",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589272",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Minggu 14 : Jumat 25 Des 2026 : 20.00 WIB : Online",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "Minggu 14 : Jumat 25 Des 2026 : 20.00 WIB : Online",
+      "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589273",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Minggu 15 : Jumat 1 Januari 2027 : 20.00 WIB : Online",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "section",
+      "section": "Minggu 15 : Jumat 1 Januari 2027 : 20.00 WIB : Online",
       "deskripsi": ""
     },
     {
@@ -2196,12 +2251,12 @@
       "id": "Teknik_Pengolahan_Citra_22D_tugas_891286",
       "matkul": "Teknik Pengolahan Citra (22D)",
       "judul": "Project UAS TPC 22D",
-      "deadline": "",
-      "opened": "",
-      "due": "",
+      "deadline": "Sunday, 3 January 2027, 5:10 PM",
+      "opened": "Wednesday, 30 December 2026, 4:55 PM",
+      "due": "Sunday, 3 January 2027, 5:10 PM",
       "type": "tugas",
       "section": "project uas tpc",
-      "deskripsi": ""
+      "deskripsi": "Citra yang anda gunakan sesuai dengan file persetujuan final, versi citra asli tanpa editing apapun sebelum digunakan untuk project. Baca baik-baik instruksi untuk mengerjakan dan submit project ya. Perhatikan batas waktu pengerjaan dan submit di elearning, tidak ada tambahan waktu. Submit hanya melalui web elearning. Note: abaikan tanggal tertera pada soal, itu hanya untuk kepentingan arsip soal ujian. UAS Tek Peng Citra 20261 22D.pdf 29 December 2026, 8:56 PM"
     },
     {
       "id": "Teknik_Pengolahan_Citra_22D_section_587644",

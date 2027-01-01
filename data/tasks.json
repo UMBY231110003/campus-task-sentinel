@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T17:36:31.908Z",
-  "run_id": 53009482458,
-  "count": 222,
+  "updated_at": "2027-01-01T14:05:40.534Z",
+  "run_id": 53149097637,
+  "count": 225,
   "tasks": [
     {
       "id": "Deep_Learning_22D_file_857752",
@@ -1652,6 +1652,39 @@
       "type": "file",
       "section": "Minggu 14 : Jumat 25 Des 2026 : 20.00 WIB : Online",
       "deskripsi": ""
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_forum_892390",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Konfirmasi Perkuliahan di SIA",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "forum",
+      "section": "Minggu 15 : Jumat 1 Januari 2027 : 20.00 WIB : Online",
+      "deskripsi": "JOEWEI TAPANA PUGA NIM 231110094, tolong saya dibantu klik konfirmasi perkuliahan di SIA pada minggu 4, 8, 9, 11 - 15 ya, kode kelas 2146989929. Terimakasih sebelumnya."
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_file_892391",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Persetujuan Usulan Judul Untuk Project UAS TKPP 22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "file",
+      "section": "Minggu 15 : Jumat 1 Januari 2027 : 20.00 WIB : Online",
+      "deskripsi": "Project saya jadwalkan mulai bisa diakses dan dikerjakan besok, Sabtu 2 Januari 2026 pukul 20.00 WIB. Jangan terlambat mengakses ya supaya tidak kehilangan waktu.... Judul Project yang dikerjakan adalah yang telah mendapatkan persetujuan. Baca baik-baik instruksi untuk mengerjakan dan submit project ya. Perhatikan batas waktu pengerjaan dan submit di elearning, tidak ada tambahan waktu. Submit hanya melalui web elearning. Note: - Abaikan tanggal tertera pada soal, itu hanya untuk kepentingan ars"
+    },
+    {
+      "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_tugas_892392",
+      "matkul": "Teknik Klasifikasi dan Pengenalan Pola (22D)",
+      "judul": "Soal Project UAS TKPP 22D",
+      "deadline": "",
+      "opened": "",
+      "due": "",
+      "type": "tugas",
+      "section": "Minggu 15 : Jumat 1 Januari 2027 : 20.00 WIB : Online",
+      "deskripsi": "Project saya jadwalkan mulai bisa diakses dan dikerjakan besok, Sabtu 2 Januari 2026 pukul 20.00 WIB. Jangan terlambat mengakses ya supaya tidak kehilangan waktu.... Judul Project yang dikerjakan adalah yang telah mendapatkan persetujuan. Baca baik-baik instruksi untuk mengerjakan dan submit project ya. Perhatikan batas waktu pengerjaan dan submit di elearning, tidak ada tambahan waktu. Submit hanya melalui web elearning. Note: - Abaikan tanggal tertera pada soal, itu hanya untuk kepentingan ars"
     },
     {
       "id": "Teknik_Klasifikasi_dan_Pengenalan_Pola_22D_section_589259",
